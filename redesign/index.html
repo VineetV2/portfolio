@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Vineet Vora · AI Systems Engineer, New Grad 2027</title>
 <meta name="description" content="Vineet Vora builds AI systems end to end: natural-language-to-SQL, LLM serving on HPC, distributed data pipelines. MS AI at NJIT, May 2027.">
-<meta name="theme-color" content="#0A0B0D">
+<meta name="theme-color" content="#06070A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>
   var t = null; try { t = localStorage.getItem('vv-theme'); } catch (e) {}
@@ -21,6 +21,8 @@
 
 <div class="grain" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true"><span></span><span></span></div>
+<canvas class="dotgrid" id="dotgrid" aria-hidden="true"></canvas>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <!-- ───────────── Nav ───────────── -->
 <header class="nav" id="nav">
@@ -37,6 +39,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
+      <button class="kbd-btn" id="cmdBtn" type="button" aria-label="Open command menu" aria-haspopup="dialog"><kbd>⌘</kbd><kbd>K</kbd></button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light theme">
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.3 6.3 0 0 0 10.5 10.5z"/></svg>
@@ -52,8 +55,8 @@
 <section class="hero wrap">
   <div class="hero-copy">
     <p class="status reveal"><span class="pulse" aria-hidden="true"></span>Available for full-time new grad roles · May 2027</p>
-    <p class="hello reveal">Hi, I'm</p>
-    <h1 class="reveal">Vineet Vora<span class="dot">.</span></h1>
+    <p class="hello reveal"><span aria-hidden="true">~/</span>hello, I'm</p>
+    <h1 class="reveal name" aria-label="Vineet Vora"><span class="name-txt" aria-hidden="true">Vineet Vora</span><span class="dot" aria-hidden="true">.</span></h1>
     <p class="role reveal">AI systems engineer · <em>new grad</em></p>
     <p class="lede reveal">
       I build LLM systems end to end, from the model pipeline to the GPUs it runs on.
@@ -301,6 +304,18 @@
   <p>© 2026 Vineet Vora · Newark, NJ</p>
   <p>Hand-written HTML, CSS and JavaScript. No framework.</p>
 </footer>
+
+<dialog class="cmdk" id="cmdk" aria-label="Command menu">
+  <div class="cmdk-in">
+    <div class="cmdk-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <input id="cmdkInput" type="text" placeholder="Jump to a section, grab the résumé…" autocomplete="off" spellcheck="false" aria-controls="cmdkList" aria-label="Search commands">
+      <kbd>esc</kbd>
+    </div>
+    <ul class="cmdk-list" id="cmdkList" role="listbox"></ul>
+    <p class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> select</span><span>Built by hand, no libraries</span></p>
+  </div>
+</dialog>
 
 <nav class="dock" aria-label="Quick actions">
   <a class="btn btn-solid" href="assets/Vineet_Vora.pdf" target="_blank" rel="noopener">Résumé</a>

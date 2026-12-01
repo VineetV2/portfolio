@@ -173,3 +173,146 @@
     kObs.observe(consoleEl);
   } else play();
 })();
+
+/* ═════════ v4.2 craft layer ═════════ */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var root = document.documentElement;
+
+  /* scroll progress */
+  var bar = document.getElementById('progress');
+  function prog() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+  }
+  prog(); addEventListener('scroll', prog, { passive: true }); addEventListener('resize', prog);
+
+  /* interactive name: letters thicken near the cursor */
+  var nameTxt = document.querySelector('.name-txt');
+  var chars = [];
+  if (nameTxt) {
+    var s = nameTxt.textContent; nameTxt.textContent = '';
+    for (var i = 0; i < s.length; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'ch' + (s[i] === ' ' ? ' sp' : '');
+      sp.textContent = s[i] === ' ' ? ' ' : s[i];
+      nameTxt.appendChild(sp); chars.push(sp);
+    }
+    if (fine && !reduce) {
+      var h1 = nameTxt.parentElement;
+      h1.addEventListener('pointermove', function (e) {
+        chars.forEach(function (c) {
+          var r = c.getBoundingClientRect();
+          var d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+          c.style.setProperty('--w', Math.round(300 + 600 * Math.max(0, 1 - d / 220)));
+        });
+      });
+      h1.addEventListener('pointerleave', function () { chars.forEach(function (c) { c.style.removeProperty('--w'); }); });
+    }
+    if (!reduce) { // entrance: weight sweeps in letter by letter
+      chars.forEach(function (c, i) {
+        c.style.setProperty('--w', 100);
+        setTimeout(function () { c.style.removeProperty('--w'); }, 250 + i * 55);
+      });
+    }
+  }
+
+  /* dot grid that lights up around the cursor */
+  var cv = document.getElementById('dotgrid');
+  if (cv && fine && !reduce) {
+    var ctx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2), W, H, mx = -999, my = -999, tx = -999, ty = -999, raf = 0;
+    var GAP = 26, R = 170;
+    function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(); }
+    function draw() {
+      raf = 0;
+      mx += (tx - mx) * 0.2; my += (ty - my) * 0.2;
+      ctx.clearRect(0, 0, W, H);
+      var rgb = getComputedStyle(root).getPropertyValue('--dot').trim();
+      var x0 = Math.max(0, Math.floor((mx - R) / GAP) * GAP), x1 = Math.min(W, mx + R);
+      var y0 = Math.max(0, Math.floor((my - R) / GAP) * GAP), y1 = Math.min(H, my + R);
+      for (var x = x0; x <= x1; x += GAP) for (var y = y0; y <= y1; y += GAP) {
+        var d = Math.hypot(x - mx, y - my); if (d > R) continue;
+        var k = 1 - d / R;
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (k * 0.55).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(x, y, 0.8 + k * 1.4, 0, 6.283); ctx.fill();
+      }
+      if (Math.abs(tx - mx) > 0.5 || Math.abs(ty - my) > 0.5) raf = requestAnimationFrame(draw);
+    }
+    addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; if (mx < -900) { mx = tx; my = ty; } if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+    document.addEventListener('pointerleave', function () { tx = ty = mx = my = -999; if (!raf) raf = requestAnimationFrame(draw); });
+    addEventListener('resize', size); size();
+  }
+
+  /* gentle 3D tilt on project tiles */
+  if (fine && !reduce) {
+    document.querySelectorAll('.tile, .stack-card, .certs a').forEach(function (el) {
+      el.classList.add('tilt');
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.classList.add('moving');
+        el.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 5 + 'deg');
+        el.style.setProperty('--rx', -((e.clientY - r.top) / r.height - .5) * 5 + 'deg');
+      });
+      el.addEventListener('pointerleave', function () { el.classList.remove('moving'); el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
+    });
+  }
+
+  /* ⌘K command menu */
+  var dlg = document.getElementById('cmdk'), input = document.getElementById('cmdkInput'), list = document.getElementById('cmdkList');
+  if (!dlg || typeof dlg.showModal !== 'function') { var b = document.getElementById('cmdBtn'); if (b) b.hidden = true; return; }
+  function go(id) { return function () { document.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }; }
+  function open(url) { return function () { window.open(url, '_blank', 'noopener'); }; }
+  var CMDS = [
+    { g: 'Recruiter shortcuts', t: 'Download résumé (PDF)', k: 'cv resume pdf', run: open('assets/Vineet_Vora.pdf') },
+    { g: 'Recruiter shortcuts', t: 'Copy email address', k: 'email mail contact copy', hint: 'vineetvora.work@gmail.com', run: function () { if (navigator.clipboard) navigator.clipboard.writeText('vineetvora.work@gmail.com'); } },
+    { g: 'Recruiter shortcuts', t: 'Open LinkedIn', k: 'linkedin profile', run: open('https://www.linkedin.com/in/vineetv2/') },
+    { g: 'Recruiter shortcuts', t: 'Open GitHub', k: 'github code', run: open('https://github.com/VineetV2') },
+    { g: 'Go to', t: 'Selected work', k: 'projects trident', hint: '01', run: go('work') },
+    { g: 'Go to', t: 'Experience', k: 'timeline education internship', hint: '02', run: go('experience') },
+    { g: 'Go to', t: 'Stack', k: 'skills tools', hint: '03', run: go('stack') },
+    { g: 'Go to', t: 'Research & certifications', k: 'ieee paper publication', hint: '04', run: go('research') },
+    { g: 'Go to', t: 'Contact', k: 'hire', hint: '05', run: go('contact') },
+    { g: 'Preferences', t: 'Toggle light / dark', k: 'theme dark light mode', run: function () { document.getElementById('themeBtn').click(); } }
+  ];
+  var shown = [], sel = 0;
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    shown = CMDS.filter(function (c) { return !q || (c.t + ' ' + c.k).toLowerCase().indexOf(q) > -1; });
+    sel = Math.min(sel, Math.max(shown.length - 1, 0));
+    list.textContent = '';
+    if (!shown.length) { var e = document.createElement('li'); e.className = 'cmdk-empty'; e.textContent = 'No match. Try "résumé" or "email".'; list.appendChild(e); return; }
+    var last = '';
+    shown.forEach(function (c, i) {
+      if (c.g !== last) { var g = document.createElement('li'); g.className = 'grp'; g.setAttribute('role', 'presentation'); g.textContent = c.g; list.appendChild(g); last = c.g; }
+      var li = document.createElement('li');
+      li.setAttribute('role', 'option'); li.id = 'cmd-' + i; li.setAttribute('aria-selected', i === sel);
+      li.textContent = c.t;
+      if (c.hint) { var sm = document.createElement('small'); sm.textContent = c.hint; li.appendChild(sm); }
+      li.addEventListener('pointermove', function () { if (sel !== i) { sel = i; mark(); } });
+      li.addEventListener('click', function () { run(i); });
+      list.appendChild(li);
+    });
+    input.setAttribute('aria-activedescendant', 'cmd-' + sel);
+  }
+  function mark() {
+    list.querySelectorAll('[role="option"]').forEach(function (li, i) { li.setAttribute('aria-selected', i === sel); });
+    var cur = document.getElementById('cmd-' + sel); if (cur) cur.scrollIntoView({ block: 'nearest' });
+    input.setAttribute('aria-activedescendant', 'cmd-' + sel);
+  }
+  function run(i) { var c = shown[i]; dlg.close(); if (c) setTimeout(c.run, 60); }
+  function show() { input.value = ''; sel = 0; render(); dlg.showModal(); input.focus(); }
+  document.getElementById('cmdBtn').addEventListener('click', show);
+  addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dlg.open ? dlg.close() : show(); }
+    else if (e.key === '/' && !dlg.open && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); show(); }
+  });
+  input.addEventListener('input', function () { sel = 0; render(); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(shown.length, 1); mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + shown.length) % Math.max(shown.length, 1); mark(); }
+    else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
