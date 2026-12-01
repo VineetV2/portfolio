@@ -1,6 +1,4 @@
 import { describe, it, expect } from 'vitest'
-import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
 import { parseCorpus, selectContext } from '../worker/corpus.js'
 import FACTS from '../corpus/facts.md'
 
@@ -81,12 +79,4 @@ describe('real corpus invariants', () => {
     expect(/\bNO_ANSWER\b/.test(FACTS)).toBe(false)
   })
 
-  it("index.html's margin-note figures match what parseCorpus derives from the real corpus", () => {
-    const { stats } = parseCorpus(FACTS)
-    const htmlPath = fileURLToPath(new URL('../index.html', import.meta.url))
-    const html = readFileSync(htmlPath, 'utf8')
-
-    const expected = `${stats.blockCount} blocks · ~${stats.approxTokens.toLocaleString('en-US')} tokens`
-    expect(html).toContain(expected)
-  })
 })

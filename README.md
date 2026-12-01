@@ -7,26 +7,33 @@ Intelligence at NJIT.
 
 ## Concept
 
-The page is a technical document rather than a website — a dossier. Sections are numbered
-(`§ 01`–`§ 07`), projects are plated figures (`Fig. 1`–`Fig. 5`) with their metadata set in
-the margin, results are typeset tables rather than metric cards, the publication is `Ref. 1`,
-and the footer is a colophon.
+Recruiter-first and interactive. The top of the page answers who, what role, when and
+what proof in a few seconds: name, "AI systems engineer, new grad", availability, a
+photo with three proof badges and a Resume button. Below that: an at-a-glance strip, a
+"don't take my word for it" row of verifiable links, Problem / What I built / Result case
+studies with a scripted TRIDENT SQL console, a "Right now" section, Experience, skills tied
+to the projects that use them, research and contact.
+
+Details: a cursor-lit dot grid, a hand-built ⌘K command menu with recruiter shortcuts,
+card tilt, scroll progress, a résumé dock on phones, and live GitHub activity when the
+API answers. Everything respects `prefers-reduced-motion`.
 
 ## Stack
 
 - Vanilla HTML, CSS and JavaScript. No framework, no build step for the site itself.
   The repo carries dev dependencies (vitest, wrangler) only to test and run the Ask
   endpoint's Worker — the pages ship as static assets.
-- **Bricolage Grotesque** (display) · **Newsreader** (prose) · **DM Mono** (annotations)
-- One accent colour — vermillion `#BC3517`, inverted to `#FF7A55` in the night edition.
+- Times New Roman throughout (system font, nothing to download); code in the console is monospace.
+- "Golden hour" palette: espresso `#14110E`, marigold `#FFB627`, sage `#9CCBB2`; light mode on
+  warm paper with amber `#9C5D00`.
 
 ## Files
 
 ```
 index.html        structure and content
-style.css         tokens, layout, both themes, responsive
-script.js         theme toggle, drawer, reading progress, scroll reveal, section tracking
-ask.js            the floating Ask assistant (panel, chat, voice, teasers)
+styles.css        palette tokens, layout, both themes, responsive
+app.js            theme, reveals, console replay, ⌘K menu, dot grid, live GitHub activity
+ask.js            the previous design's Ask assistant (not wired into this page yet)
 worker/           /api/ask — Workers AI endpoint, guards, prompt, citations
 corpus/           facts.md (the assistant's only knowledge) and eval.md
 test/             vitest suite for the Worker
