@@ -1,6 +1,6 @@
 export const MAX_QUESTION_CHARS = 500
 
-const EMAIL = 'vineet.vora123@gmail.com'
+const EMAIL = 'vineetvora.work@gmail.com'
 
 /**
  * Deflection is deliberately over-eager. Sending an innocent question to

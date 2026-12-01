@@ -182,7 +182,7 @@ the Full-Stack Developer Program (Ethnus).
 
 ## contact-info
 source: #s07 | Contact
-Vineet can be reached at vineet.vora123@gmail.com. His code is at
+Vineet can be reached at vineetvora.work@gmail.com. His code is at
 github.com/VineetV2 and his professional profile is at linkedin.com/in/vineetv2. His
 CV is available as a PDF from the site.
 

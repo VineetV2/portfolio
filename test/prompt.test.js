@@ -34,8 +34,8 @@ describe('buildMessages', () => {
 
 describe('fixed replies', () => {
   it('are non-empty and mention the email', () => {
-    expect(REFUSAL_REPLY).toContain('vineet.vora123@gmail.com')
-    expect(UNAVAILABLE_REPLY).toContain('vineet.vora123@gmail.com')
+    expect(REFUSAL_REPLY).toContain('vineetvora.work@gmail.com')
+    expect(UNAVAILABLE_REPLY).toContain('vineetvora.work@gmail.com')
   })
 })
 
