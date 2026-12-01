@@ -265,7 +265,7 @@
   function go(id) { return function () { document.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }; }
   function open(url) { return function () { window.open(url, '_blank', 'noopener'); }; }
   var CMDS = [
-    { g: 'Recruiter shortcuts', t: 'Download résumé (PDF)', k: 'cv resume pdf', run: open('assets/Vineet_Vora.pdf') },
+    { g: 'Recruiter shortcuts', t: 'Download resume (PDF)', k: 'cv resume pdf', run: open('assets/Vineet_Vora.pdf') },
     { g: 'Recruiter shortcuts', t: 'Copy email address', k: 'email mail contact copy', hint: 'vineetvora.work@gmail.com', run: function () { if (navigator.clipboard) navigator.clipboard.writeText('vineetvora.work@gmail.com'); } },
     { g: 'Recruiter shortcuts', t: 'Open LinkedIn', k: 'linkedin profile', run: open('https://www.linkedin.com/in/vineetv2/') },
     { g: 'Recruiter shortcuts', t: 'Open GitHub', k: 'github code', run: open('https://github.com/VineetV2') },
@@ -283,7 +283,7 @@
     shown = CMDS.filter(function (c) { return !q || (c.t + ' ' + c.k).toLowerCase().indexOf(q) > -1; });
     sel = Math.min(sel, Math.max(shown.length - 1, 0));
     list.textContent = '';
-    if (!shown.length) { var e = document.createElement('li'); e.className = 'cmdk-empty'; e.textContent = 'No match. Try "résumé" or "email".'; list.appendChild(e); return; }
+    if (!shown.length) { var e = document.createElement('li'); e.className = 'cmdk-empty'; e.textContent = 'No match. Try "resume" or "email".'; list.appendChild(e); return; }
     var last = '';
     shown.forEach(function (c, i) {
       if (c.g !== last) { var g = document.createElement('li'); g.className = 'grp'; g.setAttribute('role', 'presentation'); g.textContent = c.g; list.appendChild(g); last = c.g; }

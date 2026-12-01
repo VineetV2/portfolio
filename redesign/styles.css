@@ -641,3 +641,15 @@ kbd { font-family: var(--mono); font-size: 11px; min-width: 20px; height: 20px; 
 }
 @media (max-width: 420px) { .proof-grid { grid-template-columns: 1fr; } }
 .gh-live[hidden] { display: none; }
+
+/* ═════════ v4.4 — Times for the name and headings ═════════ */
+:root { --times: 'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif; }
+.mark { font-family: var(--times); font-weight: 700; font-size: 22px; letter-spacing: -.01em; }
+.mark-name { display: inline !important; }
+.hero h1.name { font-family: var(--times); font-weight: 700; letter-spacing: -.025em; line-height: .95; font-size: clamp(50px, 7.4vw, 108px); }
+.name .ch { font-variation-settings: normal; }
+.name .dot { font-variation-settings: normal; animation: none; }
+h2, h3, .g-v, .pf-v, .feature-copy h3 { font-family: var(--times); letter-spacing: -.01em; }
+h2 { font-weight: 700; letter-spacing: -.02em; }
+.stack-card h3, .now-tag { font-family: var(--mono); }
+.tile-stats b, .mini-stats dd, .chip b { font-family: var(--times); }
