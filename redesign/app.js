@@ -19,7 +19,11 @@
 
   /* ── nav: background on scroll + active section ── */
   var nav = document.getElementById('nav');
-  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 12); }
+  var dock = document.querySelector('.dock');
+  function onScroll() {
+    nav.classList.toggle('scrolled', window.scrollY > 12);
+    if (dock) dock.classList.toggle('show', window.scrollY > window.innerHeight * 0.8);
+  }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -163,5 +167,9 @@
     later(function () { renderSql(SQL_LEN); doneEl.classList.add('show'); }, t);
   }
   document.getElementById('replayBtn').addEventListener('click', play);
-  play();
+  var consoleEl = document.querySelector('.console');
+  if ('IntersectionObserver' in window) {
+    var kObs = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { play(); kObs.disconnect(); } }, { threshold: 0.35 });
+    kObs.observe(consoleEl);
+  } else play();
 })();
