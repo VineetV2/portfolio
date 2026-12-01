@@ -9,7 +9,7 @@ const BLOCKS = [
 describe('buildAnswer', () => {
   it('substitutes the refusal when the internal NOTES vocabulary leaks', () => {
     const r = buildAnswer('There is no mention of that in the NOTES.', [])
-    expect(r.answer).toContain('vineet.vora123@gmail.com')
+    expect(r.answer).toContain('vineetvora.work@gmail.com')
     expect(r.sources).toEqual([])
   })
 
@@ -32,7 +32,7 @@ describe('buildAnswer', () => {
 
   it('substitutes fixed copy for the refusal sentinel', () => {
     const r = buildAnswer('NO_ANSWER', BLOCKS)
-    expect(r.answer).toContain('vineet.vora123@gmail.com')
+    expect(r.answer).toContain('vineetvora.work@gmail.com')
     expect(r.sources).toEqual([])
   })
 

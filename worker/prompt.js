@@ -1,4 +1,4 @@
-const EMAIL = 'vineet.vora123@gmail.com'
+const EMAIL = 'vineetvora.work@gmail.com'
 
 export const REFUSAL_REPLY =
   `I don't have that in Vineet's notes. Email him at ${EMAIL} and he'll answer directly.`

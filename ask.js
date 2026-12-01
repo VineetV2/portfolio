@@ -47,8 +47,8 @@
      host, and the href is rebuilt from the anchored match — text that doesn't
      match an allowlisted shape stays plain text. Still no innerHTML. */
   var LINKABLE = [
-    { re: /vineet\.vora123@gmail\.com/,
-      href: function () { return 'mailto:vineet.vora123@gmail.com' }, ext: false },
+    { re: /vineetvora\.work@gmail\.com/,
+      href: function () { return 'mailto:vineetvora.work@gmail.com' }, ext: false },
     { re: /(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/vineetv2\/?/,
       href: function () { return 'https://www.linkedin.com/in/vineetv2' }, ext: true },
     { re: /(?:https?:\/\/)?github\.com\/VineetV2(?:\/[A-Za-z0-9._-]+)?/,
