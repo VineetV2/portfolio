@@ -653,3 +653,18 @@ h2, h3, .g-v, .pf-v, .feature-copy h3 { font-family: var(--times); letter-spacin
 h2 { font-weight: 700; letter-spacing: -.02em; }
 .stack-card h3, .now-tag { font-family: var(--mono); }
 .tile-stats b, .mini-stats dd, .chip b { font-family: var(--times); }
+
+/* ═════════ v4.5 — Times across the whole site ═════════ */
+:root {
+  --sans: 'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif;
+  --mono: 'Times New Roman', Times, 'Liberation Serif', 'Nimbus Roman', serif;
+  --code: ui-monospace, SFMono-Regular, Menlo, 'Geist Mono', monospace;
+}
+body { font-size: 18px; }
+.lede, .sec-sub { font-size: clamp(18px, 1.5vw, 20px); }
+.eyebrow, .g-k, .pf-k, .c-label, .t-when, .roles::before, .hello, .now-tag, .tag, .stack-line li { letter-spacing: .06em; }
+.tag, .stack-line li, .now-tag { font-size: 13px; }
+.t-when, .hello { font-size: 15px; }
+.eyebrow, .g-k, .pf-k { font-size: 13.5px; }
+.btn { font-weight: 700; }
+.c-sql, .console-title, .console-replay, .c-phases, .c-done, kbd { font-family: var(--code); }
