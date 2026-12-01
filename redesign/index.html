@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Vineet Vora · AI Systems Engineer</title>
+<meta name="description" content="Vineet Vora builds AI systems end to end: natural-language-to-SQL, LLM serving on HPC, distributed data pipelines. MS AI at NJIT, May 2027.">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  try { var t = localStorage.getItem('vv-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><span></span><span></span></div>
+
+<!-- ───────────── Nav ───────────── -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#top" class="mark" aria-label="Vineet Vora, back to top">
+      <span class="mark-glyph" aria-hidden="true">VV</span>
+      <span class="mark-name">Vineet Vora</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="#research">Research</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.3 6.3 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="btn btn-sm btn-solid" href="assets/Vineet_Vora.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ───────────── Hero ───────────── -->
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="status reveal"><span class="pulse" aria-hidden="true"></span>Open to Forward Deployed, AI/ML, software &amp; HPC roles · May 2027</p>
+    <h1 class="reveal">
+      I turn <em>vague questions</em><br>
+      into AI systems<br>
+      people actually run.
+    </h1>
+    <p class="lede reveal">
+      Software engineer for AI systems, end to end: scoping, model pipelines, the GPUs they run on,
+      and the explanation for whoever has to trust the answer. MS in Artificial Intelligence at NJIT,
+      intern on the HPC team.
+    </p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-solid magnetic" href="#work">See the work <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost magnetic" href="mailto:vineetvora.work@gmail.com">vineetvora.work@gmail.com</a>
+    </div>
+  </div>
+
+  <!-- Live console: a scripted replay of the TRIDENT SQL pipeline -->
+  <figure class="console reveal" aria-label="Animated replay of TRIDENT SQL turning a question into SQL">
+    <div class="console-bar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="console-title">trident-sql — replay</span>
+      <button class="console-replay" id="replayBtn" type="button">Replay</button>
+    </div>
+    <div class="console-body">
+      <p class="c-label">Question</p>
+      <p class="c-q"><span id="cQuestion"></span><span class="caret" aria-hidden="true"></span></p>
+
+      <ol class="c-phases" id="cPhases">
+        <li data-p="1"><span class="c-n">01</span>Pre-processing<span class="c-meta">value + example index</span></li>
+        <li data-p="2"><span class="c-n">02</span>Schema linking<span class="c-meta">values + columns → focused schema</span></li>
+        <li data-p="3"><span class="c-n">03</span>SQL generation<span class="c-meta">3 writers × 4 = 12 drafts</span></li>
+        <li data-p="4"><span class="c-n">04</span>Correct &amp; select<span class="c-meta">query-tree audit · vote</span></li>
+      </ol>
+
+      <p class="c-label">Final SQL</p>
+      <pre class="c-sql" id="cSql" aria-live="off"></pre>
+
+      <p class="c-done" id="cDone"><span aria-hidden="true">✓</span> 12 drafts → 1 answer · 70% execution accuracy on BIRD dev</p>
+    </div>
+    <figcaption class="console-cap">Illustrative replay. The question and SQL are an example, the pipeline is real.</figcaption>
+  </figure>
+</section>
+
+<!-- ───────────── Proof strip ───────────── -->
+<section class="proof" aria-label="Highlights">
+  <div class="proof-track">
+    <div class="proof-row">
+      <span><b>70%</b> execution accuracy, BIRD dev</span>
+      <span><b>118.9M</b> flight records on Hadoop</span>
+      <span><b>3.39 nT</b> RMSE storm forecast</span>
+      <span><b>IEEE</b> NJFET 2025 paper</span>
+      <span><b>$180K</b> sponsorship closed</span>
+      <span><b>3.83</b> GPA, MS AI</span>
+    </div>
+    <div class="proof-row" aria-hidden="true">
+      <span><b>70%</b> execution accuracy, BIRD dev</span>
+      <span><b>118.9M</b> flight records on Hadoop</span>
+      <span><b>3.39 nT</b> RMSE storm forecast</span>
+      <span><b>IEEE</b> NJFET 2025 paper</span>
+      <span><b>$180K</b> sponsorship closed</span>
+      <span><b>3.83</b> GPA, MS AI</span>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Work ───────────── -->
+<section class="section wrap" id="work">
+  <header class="sec-head reveal">
+    <p class="eyebrow"><span>01</span> Selected work</p>
+    <h2>Systems, not notebooks.</h2>
+    <p class="sec-sub">Each of these started as an open question and ended as something that runs on real hardware, against real data.</p>
+  </header>
+
+  <!-- Featured -->
+  <article class="feature card reveal">
+    <div class="feature-copy">
+      <p class="tag-row"><span class="tag tag-accent">Featured</span><span class="tag">NJIT · Jan 2026 — now</span></p>
+      <h3>TRIDENT SQL</h3>
+      <p class="feature-kicker">Ask a database you've never seen a question in plain English, and get SQL that runs.</p>
+      <p>
+        A training-free, four-phase pipeline for natural language to SQL over unfamiliar multi-table schemas.
+        Three independent writers draft twelve candidates; a <em>query tree</em> audit compares what the question
+        demands against what each SQL actually does, repairs only the branches that disagree, and a cross-writer
+        vote picks the answer.
+      </p>
+      <p>
+        Open-weight models only, served with vLLM on NJIT's A100 cluster. No proprietary API, so it can run inside a
+        company's own environment with no data leaving it.
+      </p>
+      <ul class="stack-line" aria-label="Stack">
+        <li>Python</li><li>vLLM</li><li>PyTorch</li><li>gpt-oss-120b</li><li>SLURM</li><li>SQLite</li>
+      </ul>
+      <a class="link-arrow" href="https://github.com/VineetV2/Trident-SQL" target="_blank" rel="noopener">github.com/VineetV2/Trident-SQL <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="feature-stats">
+      <div class="big-stat">
+        <span class="count" data-to="70">0</span><span class="unit">%</span>
+        <p>execution accuracy on the BIRD dev set</p>
+      </div>
+      <dl class="mini-stats">
+        <div><dt>Benchmark questions</dt><dd>1,534</dd></div>
+        <div><dt>Distinct databases</dt><dd>11</dd></div>
+        <div><dt>Candidate SQLs per question</dt><dd>12</dd></div>
+        <div><dt>Proprietary APIs</dt><dd>0</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <!-- Bento -->
+  <div class="bento">
+    <article class="card tile tile-wide reveal">
+      <p class="tag-row"><span class="tag">Dec 2025 — now</span><span class="tag">Research</span></p>
+      <h3>Forecasting geomagnetic storms</h3>
+      <p>Adapted Surya, a 366M-parameter Vision Transformer pretrained on NASA solar imagery, to forecast the magnetic field conditions that satellite operators and utilities watch 72 hours ahead. A frozen encoder beat LoRA.</p>
+      <div class="tile-stats">
+        <div><b>3.39</b><span>nT RMSE</span></div>
+        <div><b>3.5×</b><span>more efficient than LoRA</span></div>
+        <div><b>96.5%</b><span>CV folds succeeded</span></div>
+      </div>
+      <ul class="stack-line"><li>PyTorch</li><li>LoRA</li><li>CUDA</li><li>W&amp;B</li></ul>
+      <a class="link-arrow" href="https://github.com/VineetV2/imf-bz-forecasting-surya" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a>
+    </article>
+
+    <article class="card tile reveal">
+      <p class="tag-row"><span class="tag">Nov — Dec 2025</span></p>
+      <h3>118.9M flight records</h3>
+      <p>A 6-node Hadoop cluster stood up from bare EC2 instances, with custom MapReduce jobs tuned until every map task read local data.</p>
+      <div class="tile-stats">
+        <div><b>100%</b><span>data-local maps</span></div>
+        <div><b>2.73×</b><span>scaling speedup</span></div>
+      </div>
+      <ul class="stack-line"><li>Java</li><li>Hadoop</li><li>AWS EC2</li></ul>
+      <a class="link-arrow" href="https://github.com/VineetV2/hadoop-flight-data-analysis" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a>
+    </article>
+
+    <article class="card tile reveal">
+      <p class="tag-row"><span class="tag">Oct 2026 — now</span><span class="tag">Open-source fork</span></p>
+      <h3>career-ops</h3>
+      <p>An AI job-search agent: a daily GitHub Actions pipeline scans ATS boards, pre-scores with Claude Haiku and writes Sonnet fit reports, shown on a Cloudflare Workers dashboard. A human always clicks Submit.</p>
+      <ul class="stack-line"><li>Node.js</li><li>Claude Agent SDK</li><li>Playwright</li><li>Workers</li></ul>
+    </article>
+
+    <article class="card tile reveal">
+      <p class="tag-row"><span class="tag">2026</span></p>
+      <h3>Peon</h3>
+      <p>Coding agents forget everything between sessions. Peon is a local-first MCP server that gives them project memory: capture, LLM consolidation, hybrid retrieval and a daily self-audit.</p>
+      <ul class="stack-line"><li>TypeScript</li><li>MCP</li><li>SQLite</li></ul>
+      <a class="link-arrow" href="https://github.com/VineetV2/peon-mem" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a>
+    </article>
+
+    <article class="card tile reveal">
+      <p class="tag-row"><span class="tag">Jan 2025</span></p>
+      <h3>Face-based attendance</h3>
+      <p>No roll call: a live classroom feed runs YOLO for detection and FaceNet for identity, logging each student straight to a sheet.</p>
+      <ul class="stack-line"><li>Python</li><li>OpenCV</li><li>YOLO</li><li>FaceNet</li></ul>
+      <a class="link-arrow" href="https://github.com/VineetV2/Face-Based-Attendance-Automation" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+</section>
+
+<!-- ───────────── Experience ───────────── -->
+<section class="section wrap" id="experience">
+  <div class="split">
+    <header class="sec-head sticky reveal">
+      <p class="eyebrow"><span>02</span> Experience</p>
+      <h2>Where I've done the work.</h2>
+      <figure class="portrait">
+        <img src="assets/vineet.jpeg" alt="Portrait of Vineet Vora" width="600" height="800" loading="lazy">
+        <figcaption>Newark, New Jersey</figcaption>
+      </figure>
+    </header>
+
+    <ol class="timeline">
+      <li class="reveal">
+        <p class="t-when">Sep 2026 — now</p>
+        <h3>Student Intern, High Performance Computing</h3>
+        <p class="t-where">New Jersey Institute of Technology</p>
+        <p>Building and testing a Raspberry Pi mini HPC cluster: Red Hat, Slurm and supporting software. Troubleshooting compute-node connectivity and remote access with SSH, network diagnostics and head/compute-node checks.</p>
+        <ul class="stack-line"><li>Red Hat Linux</li><li>Slurm</li><li>SSH</li><li>Raspberry Pi</li></ul>
+      </li>
+      <li class="reveal">
+        <p class="t-when">2025 — May 2027</p>
+        <h3>MS, Artificial Intelligence · GPA 3.83</h3>
+        <p class="t-where">New Jersey Institute of Technology</p>
+        <p>Advanced NLP, Computer Vision, Information Retrieval, ML for Data Science, Big Data.</p>
+      </li>
+      <li class="reveal">
+        <p class="t-when">Jan — Feb 2024</p>
+        <h3>Head of Sponsorship &amp; Core Team, VITOPIA</h3>
+        <p class="t-where">VIT-AP University flagship festival</p>
+        <p>Led a 20-person team through outreach to 450+ companies, closing $180,000 (INR 1.5 Cr) in corporate sponsorship and beating every revenue target.</p>
+      </li>
+      <li class="reveal">
+        <p class="t-when">Aug 2022 — Jan 2025</p>
+        <h3>Club Administrator &amp; Head of Finance, Beat The Heat</h3>
+        <p class="t-where">VIT-AP University</p>
+        <p>Ran the club's annual budget and supplier negotiations for two and a half years.</p>
+      </li>
+      <li class="reveal">
+        <p class="t-when">Jun 2025</p>
+        <h3>BTech, Computer Science</h3>
+        <p class="t-where">Vellore Institute of Technology, AP · India</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ───────────── Stack ───────────── -->
+<section class="section wrap" id="stack">
+  <header class="sec-head reveal">
+    <p class="eyebrow"><span>03</span> Stack</p>
+    <h2>Tools I reach for.</h2>
+  </header>
+  <div class="stack-grid">
+    <div class="card stack-card reveal"><h3>Languages</h3><p>Python · TypeScript · Java · JavaScript · SQL</p></div>
+    <div class="card stack-card reveal"><h3>AI &amp; ML</h3><p>PyTorch · HuggingFace · vLLM · LoRA / PEFT · Claude Agent SDK · MCP · TensorFlow · scikit-learn · OpenCV</p></div>
+    <div class="card stack-card reveal"><h3>Data &amp; infrastructure</h3><p>Hadoop · MapReduce · HDFS · YARN · AWS EC2 · SLURM · Red Hat Linux · Docker · CUDA</p></div>
+    <div class="card stack-card reveal"><h3>Databases</h3><p>PostgreSQL · MySQL · MongoDB · SQLite</p></div>
+    <div class="card stack-card reveal"><h3>Web &amp; delivery</h3><p>React · Node.js · Playwright · Cloudflare Workers · GitHub Actions · CI/CD</p></div>
+    <div class="card stack-card reveal"><h3>Ways of working</h3><p>Requirements scoping · Design Thinking (IBM) · Technical writing · Knowing when to cut scope</p></div>
+  </div>
+</section>
+
+<!-- ───────────── Research ───────────── -->
+<section class="section wrap" id="research">
+  <header class="sec-head reveal">
+    <p class="eyebrow"><span>04</span> Research &amp; certifications</p>
+    <h2>Published, presented, certified.</h2>
+  </header>
+  <article class="card paper reveal">
+    <p class="tag-row"><span class="tag tag-accent">IEEE · NJFET 2025</span><span class="tag">Dec 2025</span></p>
+    <h3>Preventing Wildfires in Energy Transmission by Automatic Power Line Defects Detection Using Machine Learning and AI</h3>
+    <p>A computer vision framework for preventive maintenance: finding power line defects and vegetation encroachment in UAV imagery before a fault becomes a fire. The proof of concept detects falling wires with Canny edge detection and a Probabilistic Hough Transform.</p>
+    <a class="link-arrow" href="https://ieeexplore.ieee.org/document/11380637" target="_blank" rel="noopener">Read on IEEE Xplore <span aria-hidden="true">↗</span></a>
+  </article>
+  <ul class="certs">
+    <li class="reveal"><a href="https://www.credly.com/badges/178d0bcd-a564-415e-946b-55ae80919773/linked_in_profile" target="_blank" rel="noopener"><span>Enterprise Design Thinking Practitioner</span><small>IBM</small></a></li>
+    <li class="reveal"><a href="https://www.linkedin.com/learning/certificates/aa7454ec87b189acbff38903a542e301c10d5abfab94d857196df558f53ec309" target="_blank" rel="noopener"><span>Practical GitHub Actions</span><small>LinkedIn Learning</small></a></li>
+    <li class="reveal"><a href="https://www.linkedin.com/learning/certificates/be61061acd8839a081f6c70c82ad61d6c1dc2d76b8181911ee5fd287304fff64" target="_blank" rel="noopener"><span>Learning Docker</span><small>LinkedIn Learning</small></a></li>
+    <li class="reveal"><a href="https://ethnus.com/certverify" target="_blank" rel="noopener"><span>Full-Stack Developer Program</span><small>Ethnus</small></a></li>
+  </ul>
+</section>
+
+<!-- ───────────── Contact ───────────── -->
+<section class="contact wrap" id="contact">
+  <div class="contact-card card reveal">
+    <p class="eyebrow"><span>05</span> Contact</p>
+    <h2>Building something where the hard part is <em>figuring out what to build?</em></h2>
+    <p class="sec-sub">That's the part I want.</p>
+    <div class="contact-row">
+      <a class="btn btn-solid btn-lg magnetic" href="mailto:vineetvora.work@gmail.com">Email me <span aria-hidden="true">→</span></a>
+      <button class="btn btn-ghost btn-lg" id="copyBtn" type="button" data-email="vineetvora.work@gmail.com">
+        <span class="copy-label">Copy address</span>
+      </button>
+    </div>
+    <ul class="socials">
+      <li><a href="https://github.com/VineetV2" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+      <li><a href="https://www.linkedin.com/in/vineetv2/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+      <li><a href="assets/Vineet_Vora.pdf" target="_blank" rel="noopener">Résumé (PDF) <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <p>© 2026 Vineet Vora · Newark, NJ</p>
+  <p>Hand-written HTML, CSS and JavaScript. No framework.</p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
