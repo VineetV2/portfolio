@@ -1,0 +1,23 @@
+# Vineet Vora
+
+> AI systems engineer and new grad (MS in Artificial Intelligence, NJIT, May 2027). Builds LLM systems end to end, from the model pipeline to the GPUs it runs on. Open to AI/ML engineering, backend/infrastructure, HPC and forward-deployed engineering roles in the US.
+
+- Website: https://vineetvora.dev/
+- Resume (PDF): https://vineetvora.dev/Vineet_Vora.pdf
+- GitHub: https://github.com/VineetV2
+- LinkedIn: https://www.linkedin.com/in/vineetv2/
+- Email: vineetvora.work@gmail.com
+
+## Current roles
+- HPC Intern, New Jersey Institute of Technology
+- Teaching Assistant, CS 104 (Computer Programming and Graphics Problems), NJIT, Sep 2026 to present: 130 students across two sections
+
+## Selected work
+- [TRIDENT SQL](https://github.com/VineetV2/Trident-SQL): text-to-SQL system with open-weight models, 70% execution accuracy on the BIRD dev set
+- [Surya Bz forecasting](https://github.com/VineetV2/imf-bz-forecasting-surya)
+- [Hadoop flight data analysis](https://github.com/VineetV2/hadoop-flight-data-analysis)
+- [peon-mem](https://github.com/VineetV2/peon-mem)
+- [Face-based attendance automation](https://github.com/VineetV2/Face-Based-Attendance-Automation)
+
+## Publication
+- [Preventing Wildfires in Energy Transmission by Automatic Power Line Defects Detection Using Machine Learning and AI](https://ieeexplore.ieee.org/document/11380637), IEEE NJFET 2025

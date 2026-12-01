@@ -265,7 +265,7 @@
   function go(id) { return function () { document.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }; }
   function open(url) { return function () { window.open(url, '_blank', 'noopener'); }; }
   var CMDS = [
-    { g: 'Recruiter shortcuts', t: 'Download resume (PDF)', k: 'cv resume pdf', run: open('assets/Vineet_Vora.pdf') },
+    { g: 'Recruiter shortcuts', t: 'Download resume (PDF)', k: 'cv resume pdf', run: open('Vineet_Vora.pdf') },
     { g: 'Recruiter shortcuts', t: 'Copy email address', k: 'email mail contact copy', hint: 'vineetvora.work@gmail.com', run: function () { if (navigator.clipboard) navigator.clipboard.writeText('vineetvora.work@gmail.com'); } },
     { g: 'Recruiter shortcuts', t: 'Open LinkedIn', k: 'linkedin profile', run: open('https://www.linkedin.com/in/vineetv2/') },
     { g: 'Recruiter shortcuts', t: 'Open GitHub', k: 'github code', run: open('https://github.com/VineetV2') },
